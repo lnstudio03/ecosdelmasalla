@@ -1,3 +1,4 @@
+if (!document.documentElement.classList.contains("launch-locked")) {
 const preferenceKey = "ecos-del-mas-alla-audio";
 const pendingSongKey = "ecos-del-mas-alla-audio-return";
 const authorizationAttemptKey = "ecos-del-mas-alla-audio-authorization-attempt";
@@ -878,4 +879,5 @@ if (document.body.classList.contains("song-page") && currentSongIndex !== -1) {
   });
 
   renderOfferings();
+}
 }

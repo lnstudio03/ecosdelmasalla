@@ -1,3 +1,4 @@
+if (!document.documentElement.classList.contains("launch-locked")) {
 const form = document.querySelector("#recognition-form");
 const nameInput = document.querySelector("#display-name");
 const offeringNameInput = document.querySelector("#offering-name");
@@ -906,3 +907,4 @@ if (localStorage.getItem("ecos-del-mas-alla-audio") !== "muted") {
 }
 
 void updatePreview();
+}
