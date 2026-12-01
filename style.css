@@ -425,13 +425,22 @@ a {
 }
 
 .wordmark {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   color: var(--gold-soft);
   font-family: var(--serif);
   font-size: 1.45rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.wordmark-logo {
+  display: block;
+  width: auto;
+  height: clamp(2.5rem, 6vw, 3.75rem);
+  object-fit: contain;
 }
 
 .wordmark span {
@@ -2036,11 +2045,17 @@ a {
 }
 
 .cover-brand-mark {
+  display: flex;
+  align-items: center;
   padding-right: 0.8rem;
   border-right: 1px solid #bc7926;
-  font-family: var(--serif);
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
-  line-height: 1;
+}
+
+.cover-brand-logo {
+  display: block;
+  width: auto;
+  height: clamp(3.2rem, 7vw, 4.5rem);
+  object-fit: contain;
 }
 
 .cover-brand-name {
@@ -3320,6 +3335,397 @@ body {
   .song-page.is-revealing .cover-image-wrap {
     animation: none;
   }
+}
+
+html.launch-locked,
+html.launch-locked body {
+  min-height: 100%;
+  overflow: hidden;
+}
+
+html.launch-locked body > :not(.launch-screen) {
+  display: none !important;
+}
+
+.launch-screen {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(0.75rem, 2.5vw, 2.5rem);
+  overflow: auto;
+  place-items: center;
+  isolation: isolate;
+  color: #fff4df;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(108, 48, 73, 0.3), transparent 55%),
+    linear-gradient(145deg, #100b10 0%, #211321 53%, #100b10 100%);
+  text-align: center;
+  transition: opacity 650ms ease, filter 650ms ease, transform 650ms ease;
+}
+
+.launch-screen.is-exiting {
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+.launch-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.launch-petal {
+  position: absolute;
+  width: 0.7rem;
+  height: 1.15rem;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(145deg, #ffbd4a, #d55d1d);
+  box-shadow: 0 0 24px rgba(238, 135, 35, 0.35);
+  opacity: 0.75;
+}
+
+.launch-petal-one {
+  top: 18%;
+  left: 16%;
+  transform: rotate(25deg);
+}
+
+.launch-petal-two {
+  right: 15%;
+  bottom: 20%;
+  transform: rotate(75deg);
+}
+
+.launch-petal-three {
+  top: 30%;
+  right: 24%;
+  transform: rotate(140deg);
+}
+
+.launch-figure {
+  position: absolute;
+  bottom: -3%;
+  width: clamp(10rem, 26vw, 25rem);
+  max-height: 84%;
+  object-fit: contain;
+  opacity: 0.4;
+  filter: drop-shadow(0 1rem 2rem rgba(0, 0, 0, 0.48));
+}
+
+.launch-figure-catrina {
+  left: 0;
+}
+
+.launch-figure-catrin {
+  right: 0;
+}
+
+.launch-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(100%, 85rem);
+  min-height: min(86svh, 56rem);
+  padding: clamp(1.5rem, 6vh, 4.5rem) clamp(1rem, 5vw, 4rem);
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 6rem);
+}
+
+.launch-copy {
+  min-width: 0;
+  text-align: center;
+}
+
+.launch-hero-logo {
+  display: block;
+  width: min(100%, 14rem);
+  max-height: 72svh;
+  justify-self: center;
+  object-fit: contain;
+  filter: drop-shadow(0 1rem 2rem rgba(0, 0, 0, 0.28));
+}
+
+.launch-eyebrow,
+.launch-countdown-label {
+  color: var(--gold-soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.launch-card h1 {
+  margin: 0.65rem 0 1rem;
+  font-family: var(--serif);
+  font-size: clamp(2.7rem, 8vw, 6.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.launch-card h1 strong {
+  display: block;
+  color: #e8a34c;
+  font-weight: 600;
+}
+
+.launch-intro {
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  line-height: 1.9;
+}
+
+.launch-countdown-label {
+  margin: clamp(1.5rem, 4vh, 3rem) 0 1rem;
+}
+
+.launch-countdown {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(0.45rem, 2.5vw, 1.4rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.launch-countdown-unit {
+  display: grid;
+  min-width: clamp(3.5rem, 12vw, 8rem);
+  gap: 0.6rem;
+}
+
+.launch-countdown-unit span {
+  color: #fff4df;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 8vw, 5rem);
+  line-height: 1;
+}
+
+.launch-countdown-unit small {
+  color: #c8b7a4;
+  font-size: clamp(0.6rem, 1.4vw, 0.82rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.launch-countdown-separator {
+  padding-top: 0.05rem;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  line-height: 1;
+}
+
+.launch-date {
+  margin: clamp(1.5rem, 4vh, 2.75rem) 0 1.5rem;
+  color: var(--gold-soft);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.launch-date span {
+  color: #b78b3f;
+}
+
+.launch-date small {
+  color: #b9aca1;
+}
+
+.launch-audio-button {
+  min-height: 2.8rem;
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 0;
+  color: var(--cream);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 217, 139, 0.55);
+  text-underline-offset: 0.25em;
+  transition: color 160ms ease;
+}
+
+.launch-audio-button:hover,
+.launch-audio-button:focus-visible {
+  color: var(--gold-soft);
+}
+
+.launch-audio-button:focus-visible {
+  outline: none;
+}
+
+.launch-audio-status {
+  min-height: 1.25rem;
+  margin: 0.6rem 0 0;
+  color: var(--gold-soft);
+  font-size: 0.75rem;
+}
+
+.launch-footer {
+  margin: 1.4rem 0 0;
+  color: #8f8079;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.launch-audio {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .launch-card {
+    grid-template-columns: minmax(4.5rem, 0.4fr) minmax(0, 1.6fr);
+    min-height: 88svh;
+    padding: 1.4rem 0.65rem;
+    gap: 0.35rem;
+  }
+
+  .launch-hero-logo {
+    width: auto;
+    height: clamp(7rem, 18vh, 9rem);
+    max-height: 23svh;
+  }
+
+  .launch-countdown {
+    gap: 0.2rem;
+  }
+
+  .launch-countdown-unit {
+    min-width: 2.25rem;
+  }
+
+  .launch-figure {
+    width: 38vw;
+    opacity: 0.23;
+  }
+}
+
+@media (max-height: 700px) {
+  .launch-screen {
+    padding: 0.35rem;
+    overflow: hidden;
+  }
+
+  .launch-card {
+    grid-template-columns: minmax(9rem, 0.55fr) minmax(0, 1.45fr);
+    min-height: 0;
+    padding: 0.25rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .launch-hero-logo {
+    width: auto;
+    height: clamp(7.5rem, 28vh, 11.5rem);
+    max-height: 30svh;
+  }
+
+  .launch-eyebrow,
+  .launch-countdown-label {
+    font-size: 0.65rem;
+  }
+
+  .launch-card h1 {
+    margin: 0.2rem 0 0.35rem;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    line-height: 1.02;
+  }
+
+  .launch-intro {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .launch-countdown-label {
+    margin: 0.8rem 0 0.4rem;
+  }
+
+  .launch-countdown {
+    gap: 0.15rem;
+  }
+
+  .launch-countdown-unit {
+    min-width: clamp(2.25rem, 9vw, 3.25rem);
+    gap: 0.25rem;
+  }
+
+  .launch-countdown-unit span {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+  }
+
+  .launch-countdown-unit small {
+    font-size: 0.58rem;
+  }
+
+  .launch-countdown-separator {
+    font-size: 1.75rem;
+  }
+
+  .launch-date {
+    margin: 0.8rem 0 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .launch-audio-button {
+    min-height: 2.35rem;
+  }
+
+  .launch-audio-status {
+    min-height: 0;
+    margin: 0.25rem 0 0;
+    font-size: 0.65rem;
+  }
+
+  .launch-footer {
+    margin: 0.3rem 0 0;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 420px) and (max-height: 700px) {
+  .launch-card {
+    grid-template-columns: minmax(5rem, 0.4fr) minmax(0, 1.6fr);
+  }
+
+  .launch-hero-logo {
+    height: clamp(6rem, 20vh, 8rem);
+    max-height: 23svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-screen {
+    transition-duration: 0.01ms !important;
+  }
+
+  .launch-screen *,
+  .launch-screen *::before,
+  .launch-screen *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-art,
+  .cover-art img,
+  .cover-art figcaption,
+  .story-toggle,
+  .audio-panel,
+  .journey-map,
+  .participation-panel {
+    transition: none;
+  }
+}
 
   .cover-art,
   .cover-art img,
