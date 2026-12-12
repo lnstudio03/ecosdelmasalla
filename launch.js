@@ -91,11 +91,13 @@ const updateCountdown = (screen) => {
   const hours = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
+  const formatUnit = (value, digits) =>
+    value === 0 ? "--" : String(value).padStart(digits, "0");
 
-  screen.querySelector("[data-days]").textContent = String(days).padStart(3, "0");
-  screen.querySelector("[data-hours]").textContent = String(hours).padStart(2, "0");
-  screen.querySelector("[data-minutes]").textContent = String(minutes).padStart(2, "0");
-  screen.querySelector("[data-seconds]").textContent = String(seconds).padStart(2, "0");
+  screen.querySelector("[data-days]").textContent = formatUnit(days, 3);
+  screen.querySelector("[data-hours]").textContent = formatUnit(hours, 2);
+  screen.querySelector("[data-minutes]").textContent = formatUnit(minutes, 2);
+  screen.querySelector("[data-seconds]").textContent = formatUnit(seconds, 2);
   return remaining;
 };
 
