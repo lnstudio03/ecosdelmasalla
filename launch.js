@@ -36,7 +36,7 @@ const createLaunchScreen = () => {
       <img class="launch-hero-logo" src="logo.png" alt="Símbolo de LN Studio">
       <div class="launch-copy">
         <p class="launch-eyebrow">Una experiencia para recordar</p>
-        <h1 id="launch-title">Ecos del <strong>más allá</strong></h1>
+        <h1 class="launch-title-logo" id="launch-title"><span class="cover-title-fallback">Ecos del más allá</span><img src="ecos-del-mas-alla-logo.png" alt="" aria-hidden="true"></h1>
         <p class="launch-intro">La música mantiene vivos los recuerdos.<br>Nos encontramos muy pronto.</p>
         <p class="launch-countdown-label">El lanzamiento comienza en</p>
         <div class="launch-countdown" aria-label="Cuenta regresiva" aria-live="off">
@@ -101,7 +101,12 @@ const updateCountdown = (screen) => {
   return remaining;
 };
 
-if (!simulationUnlockPending && Date.now() < targetTime) {
+const shouldShowLaunchScreen =
+  !simulationUnlockPending &&
+  Date.now() < targetTime &&
+  (!localPreviewAllowed || isSimulation);
+
+if (shouldShowLaunchScreen) {
   root.classList.add("launch-locked");
 
   document.addEventListener("DOMContentLoaded", () => {
